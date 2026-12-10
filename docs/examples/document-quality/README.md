@@ -37,10 +37,13 @@
 
 ## 当前概览
 
-- 阶段与结论：P1、P2 已实施并通过本地回归，待获准后执行 staging 导入演练。
-- 分支与提交：service 仓 `feat/csv-batch` @ `a91c4e2`（未推送）。
-- 核心产物：[技术方案](design.md)、[实施计划](plan.md)；代码改动位于 `src/importer.py`、`src/store.py`。
-- 未关闭项与下一步：缺 staging 环境权限，由负责人在获准后运行 `scripts/verify_staging.sh`。
+- **阶段**: 实施完成，待 staging 演练
+- **更新**: 2026-10-28（验证基线 `a91c4e2`）
+- **执行**: service 仓当前目录；单 Agent（详见 [实施计划](plan.md)）
+- **最新结论**: P1、P2 已实施并通过本地回归，采用现有存储事务整批提交
+- **等待**: staging 环境权限（负责人获准后运行 `scripts/verify_staging.sh`）
+- **下一步**: 获准后在 staging 执行导入演练并回填结果
+- **交付**: 未提交（`feat/csv-batch`）
 
 ## 目标与验收
 

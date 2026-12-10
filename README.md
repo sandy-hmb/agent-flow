@@ -107,7 +107,7 @@
 
 本仓忽略 `.workspace/`，私有内容仍需自行访问控制和备份；初始化示例不会自动创建或修改本机私有入口。
 
-写作职责与防膨胀规则见 [文档规范](docs/documents.md)，复杂证据复用与完成边界见 [验证规范](docs/verification.md)，具体写法参考见 [四个教学示例](docs/examples/document-quality/README.md)。
+写作职责与防膨胀规则见 [文档规范](docs/documents.md)，复杂证据复用与完成边界见 [验证规范](docs/verification.md)，具体写法参考见 [五个教学示例](docs/examples/document-quality/README.md)。
 
 ## 补充自己的流程
 

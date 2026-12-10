@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"flow-explore", "flow-plan", "flow-execute", "flow-verify"}
-DOCS = {"context.md", "documents.md", "execution.md", "verification.md", "extensions.md"}
+DOCS = {"context.md", "documents.md", "execution.md", "verification.md", "extensions.md", "authorization.md"}
 TEMPLATES = {
     "workspace.md", "repository.md", "work.md", "investigation.md",
     "requirements.md", "design.md", "plan.md", "verification.md",
@@ -100,6 +100,13 @@ class ProjectChecks(unittest.TestCase):
 
     def test_shared_docs_and_optional_templates(self):
         self.assertEqual(DOCS, {p.name for p in (ROOT / "docs").glob("*.md")})
+        agents_links = {
+            target
+            for _, line in prose_lines((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+            for target in LINK.findall(line)
+        }
+        for name in DOCS:
+            self.assertIn(f"docs/{name}", agents_links, f"AGENTS.md missing link to docs/{name}")
         self.assertEqual(TEMPLATES | {"README.md"},
                          {p.name for p in (ROOT / "templates").glob("*.md")})
         self.assertEqual({"delegation.md", "task-result.md"},
